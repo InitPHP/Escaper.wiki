@@ -25,7 +25,7 @@ The whitelist explicitly *includes* `,`, `.`, `_` because those are safe in JS s
 </script>
 ```
 
-Forgetting the quotes produces invalid JavaScript (not a security issue, but a silent breakage). The dedicated wiki page on this gotcha lives at [FAQ → Why is my JavaScript invalid after escaping?](FAQ#why-is-my-javascript-invalid-after-escaping).
+Forgetting the quotes produces invalid JavaScript (not a security issue, but a silent breakage). The dedicated FAQ entry on this gotcha lives at [FAQ → Why is my JavaScript invalid after escaping?](FAQ#why-is-my-javascript-invalid-after-escaping).
 
 ## Signature
 

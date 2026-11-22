@@ -4,7 +4,7 @@
 
 | Component         | Minimum                  | Notes                                                                                                                                                                  |
 | ----------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| PHP               | **7.4**                  | Tested on 7.4, 8.0, 8.1, 8.2, 8.3, 8.4 in CI.                                                                                                                          |
+| PHP               | **8.2**                  | Tested on 8.2, 8.3, 8.4, 8.5 in CI.                                                                                                                                    |
 | `ext-ctype`       | always                   | Used for the digit-only fast path in every context escaper.                                                                                                            |
 | `ext-mbstring`    | always                   | Required for the encoding-conversion fallback when `ext-iconv` is not available. Composer enforces it.                                                                |
 | `ext-iconv`       | optional but preferred   | If present, used in place of mbstring for `iconv()`-based conversion. Composer lists it under `suggest`.                                                              |
@@ -39,15 +39,16 @@ For local testing, static analysis and coding-standard checks, the project's own
 "require-dev": {
     "phpunit/phpunit": "^9.6 || ^10.5 || ^11.5",
     "phpstan/phpstan": "^1.12 || ^2.1",
-    "friendsofphp/php-cs-fixer": "^3.65"
+    "friendsofphp/php-cs-fixer": "^3.95"
 }
 ```
 
-You only need these if you're contributing to the package itself. The `composer.json` exposes them via four scripts:
+You only need these if you're contributing to the package itself. The `composer.json` exposes them via these scripts:
 
 | Script                | What it does                                                |
 | --------------------- | ----------------------------------------------------------- |
 | `composer test`       | Run the PHPUnit test suite.                                 |
+| `composer test-coverage` | Run PHPUnit and write an HTML coverage report to `build/coverage`. |
 | `composer stan`       | Run PHPStan at the configured (max) level.                  |
 | `composer cs-check`   | Report PHP-CS-Fixer violations without modifying any file.  |
 | `composer cs-fix`     | Apply PHP-CS-Fixer fixes in place.                          |
@@ -60,7 +61,7 @@ The package's GitHub Actions workflow runs on every push and pull request and ex
 - `composer validate --strict` (one job).
 - PHP-CS-Fixer (one job).
 - PHPStan at `level: max` (one job).
-- PHPUnit across PHP 7.4 → 8.4, with an extra `--prefer-lowest` variant on the lowest and highest PHP in the matrix.
+- PHPUnit across PHP 8.2, 8.3, 8.4 and 8.5 with the highest dependency set, plus a `--prefer-lowest` run on PHP 8.2 and 8.4.
 - A coverage job that uploads to Codecov.
 
 The workflow file lives at [`.github/workflows/ci.yml`](https://github.com/InitPHP/Escaper/blob/main/.github/workflows/ci.yml).

@@ -8,13 +8,14 @@ If your 1.x code only calls `Esc::esc()` or `Escaper::escHtml()` etc. on the hap
 
 | Area                                | 1.x                                                                   | 2.0                                                                                              |
 | ----------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Minimum PHP                         | 7.4                                                                   | 7.4 (raised to 8.2 in 3.0.0; see the [changelog](https://github.com/InitPHP/Escaper/blob/main/CHANGELOG.md)) |
 | `ext-mbstring`                      | optional                                                              | **required**                                                                                     |
 | Encoding-conversion failure         | silently returned `''`                                                | throws `EncodingConversionException`                                                              |
 | Exception base                      | plain `\Exception`                                                    | typed `EscaperException` (extends `\RuntimeException`)                                            |
 | `Esc::esc()` recursion + encoding   | dropped `$encoding` on recursive calls                                | propagates `$encoding` correctly                                                                  |
 | `Esc::esc()` instance cache         | rebuilt on every default-encoding call                                | per-encoding memoisation                                                                          |
 | C1 control replacement              | only single-byte forms                                                 | also multibyte UTF-8 form (`\xC2\x80` … `\xC2\x9F`)                                              |
-| `Examples/` directory               | shipped                                                               | removed (replaced by [`docs/`](https://github.com/InitPHP/Escaper/tree/main/docs) and this wiki) |
+| `Examples/` directory               | shipped                                                               | removed (replaced by [`docs/`](https://github.com/InitPHP/Escaper/tree/main/docs) and this documentation) |
 
 ## 1. New `composer require`: `ext-mbstring`
 
@@ -142,7 +143,7 @@ In 1.x the static cache rebuilt the `Escaper` on every call when `$encoding === 
 
 ## 7. Examples directory removed
 
-The runnable PHP files under `Examples/` are gone. The same scenarios live under [`docs/`](https://github.com/InitPHP/Escaper/tree/main/docs) inside the repo and across this wiki (see the per-context pages: [HTML](Context-HTML), [HTML attribute](Context-HTML-Attribute), [JavaScript](Context-JavaScript), [CSS](Context-CSS), [URL](Context-URL)).
+The runnable PHP files under `Examples/` are gone. The same scenarios live under [`docs/`](https://github.com/InitPHP/Escaper/tree/main/docs) inside the repo and in this documentation (see the per-context pages: [HTML](Context-HTML), [HTML attribute](Context-HTML-Attribute), [JavaScript](Context-JavaScript), [CSS](Context-CSS), [URL](Context-URL)).
 
 If you scripted against the example file paths, point your tooling at `docs/` instead.
 
@@ -151,8 +152,8 @@ If you scripted against the example file paths, point your tooling at `docs/` in
 If you have a fork or downstream patches, note that 2.0 adds:
 
 - `phpstan.neon.dist` — level `max`, zero reported errors.
-- `.php-cs-fixer.dist.php` — `@PSR12 + @PHP74Migration` rule sets.
-- GitHub Actions CI — PHPUnit on PHP 7.4 → 8.4 with `--prefer-lowest` and `--prefer-stable` variants, plus PHP-CS-Fixer and PHPStan jobs.
+- `.php-cs-fixer.dist.php` — a PHP-CS-Fixer configuration (since moved to the shared PER-CS configuration).
+- GitHub Actions CI — PHPUnit with `--prefer-lowest` and highest-dependency variants, plus PHP-CS-Fixer and PHPStan jobs.
 
 Your local changes should pass `composer ci` before being submitted as PRs.
 
